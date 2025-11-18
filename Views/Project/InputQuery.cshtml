@@ -1,0 +1,78 @@
+﻿@model FinalProject.Models.Member
+@{
+    ViewData["Title"] = "InputQuery";
+}
+
+
+<div class="alert alert-success">
+    <h1>查詢資料</h1>
+</div>
+
+<form action="MEMBER">
+
+    <p>
+        <input type="submit" value="回到會員資料列表" class="btn btn-warning" />
+    </p>
+
+</form>
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Query" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="MemberName" class="control-label"></label>
+                <input asp-for="MemberName" class="form-control" placeholder="請輸入姓名" />
+                <span asp-validation-for="MemberName" class="text-danger"></span>
+            </div>
+            @* <div class="form-group">
+            <label asp-for="MemberGender" class="control-label"></label>
+            <input asp-for="MemberGender" class="form-control" />
+            <span asp-validation-for="MemberGender" class="text-danger"></span>
+            </div>
+            *@
+            <div class="form-group">
+                <label for="fName" class="control-label">性別</label>
+                <select id="fName" name="fName" class="form-control">
+                    <option value="">請選擇</option>
+                    @foreach (var item in ViewBag.Mylist)
+                    {
+                        <option value="@item">@item</option>
+                    }
+                </select>
+            </div>
+            <p>
+                <div class="form-group">
+                    <input type="submit" value="查詢" class="btn btn-primary" />
+                </div>
+            </p>
+            
+        </form>
+    </div>
+</div>
+
+@* <div>
+    <a asp-action="MEMBER">回到會員資料列表</a>
+</div> *@
+
+
+
+@section Scripts {
+    <script>
+        function validateForm() {
+            var name = document.querySelector('input[name="MemberName"]').value;
+            var gender = document.querySelector('select[name="fName"]').value;
+            
+            if (!name && !gender) {
+                alert("請至少輸入一個查詢條件（姓名或性別）");
+                return false; // 阻止表單提交
+            }
+            return true; // 允許表單提交
+        }
+    </script>
+}
+
+
+
+

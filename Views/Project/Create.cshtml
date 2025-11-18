@@ -1,0 +1,68 @@
+﻿@model FinalProject.Models.Member
+
+@{
+    ViewData["Title"] = "Create";
+}
+@if (TempData["message"] != null)
+{
+    <script>
+        alert('@Html.Raw(TempData["message"])');
+    </script>
+}
+
+
+<div class="alert alert-info">
+    <h1>新增會員</h1>
+</div>
+
+
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="MemberId" class="control-label"></label>
+                <input asp-for="MemberId" class="form-control" />
+                <span asp-validation-for="MemberId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MemberGender" class="control-label"></label>
+                <input asp-for="MemberGender" class="form-control" placeholder="請輸入男或女" />
+                <span asp-validation-for="MemberGender" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MemberName" class="control-label"></label>
+                <input asp-for="MemberName" class="form-control" placeholder="請輸入英文名字" />
+                <span asp-validation-for="MemberName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MemberBirthday" class="control-label"></label>
+                <input asp-for="MemberBirthday" class="form-control" />
+                <span asp-validation-for="MemberBirthday" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MemberPhone" class="control-label"></label>
+                <input asp-for="MemberPhone" class="form-control" placeholder="請輸入09xx-xxx-xxx" />
+                <span asp-validation-for="MemberPhone" class="text-danger"></span>
+            </div>
+            <p>
+                <div class="form-group">
+                    <input type="submit" value="新增" class="btn btn-primary" />
+                </div>
+            </p>
+            
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="MEMBER">回到會員資料列表</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,69 @@
+﻿@{
+    ViewData["Title"] = "login";
+}
+@if (TempData["message"] != null)
+{
+    <script>
+        alert('@Html.Raw(TempData["message"])');
+    </script>
+}
+<style>
+    .error-message {
+        color: red;
+    }
+</style>
+
+<div class="alert alert-primary">
+    <h1>帳號登入</h1>
+</div>
+<form method="post" action="login">
+    <p>
+        <h5>
+            帳號：<input type="text" name="user" class="form-control" />
+        </h5>
+    </p>
+    <p>
+        <h5>
+            密碼：<input type="password" name="password" class="form-control" id="password" />
+        </h5>
+    </p>
+    <p>
+        <h5>
+            <input type="checkbox" id="showPassword" onclick="togglePassword()" > 顯示密碼
+        </h5>
+    </p>
+
+    <p>
+        <input type="submit" value="登入" class="btn btn-primary" />
+    </p>
+
+</form>
+<div class="error-message">
+    @Html.Raw(ViewBag.passworderror)
+</div>
+<br />
+<p>
+    注意：管理員的會有新增、刪除、修改、查詢的功能，普通使用者則沒有!
+</p>
+<br />
+<p>
+    管理員：<br />
+    帳號：Owner<br />
+    密碼：000000
+    <br /><br />
+    非管理員：<br />
+    帳號：Apple<br />
+    密碼：111111
+</p>
+
+<script>
+    function togglePassword() {
+        var passwordField = document.getElementById("password");
+        var showPasswordCheckbox = document.getElementById("showPassword");
+        if (showPasswordCheckbox.checked) {
+            passwordField.type = "text";
+        } else {
+            passwordField.type = "password";
+        }
+    }
+</script>

@@ -1,0 +1,115 @@
+﻿@model IEnumerable<FinalProject.Models.Member>
+
+@{
+    ViewData["Title"] = "NMEMBER";
+    var pagedList = (IPagedList)ViewBag.usersModel;
+}
+@using X.PagedList.Mvc.Core;
+@using X.PagedList;
+@using X.PagedList.Mvc.Core.Fluent;
+
+@if (TempData["message"] != null)
+{
+    <script>
+        alert('@Html.Raw(TempData["message"])');
+    </script>
+}
+
+<div class="alert alert-secondary">
+    <h1>非管理員頁面</h1>
+</div>
+@* <form method="post" action="nfinddata">
+
+    <p>
+        <input type="submit" value="資料查詢" />
+    </p>
+
+</form>
+ *@
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.MemberId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MemberGender)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MemberName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MemberBirthday)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MemberPhone)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.MemberId)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.MemberGender)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.MemberName)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.MemberBirthday)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.MemberPhone)
+                </td>
+                @* <td>
+            <a asp-action="Edit" asp-route-id="@item.MemberId">Edit</a> |
+            <a asp-action="Details" asp-route-id="@item.MemberId">Details</a> |
+            <a asp-action="Delete" asp-route-id="@item.MemberId">Delete</a>
+            </td> *@
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr>
+            <td class="text-muted" colspan="5">
+                第@(pagedList.PageCount < pagedList.PageNumber ? 0 : pagedList.PageNumber) 頁，共 @pagedList.PageCount 頁。
+                每頁 @pagedList.PageSize 筆資料，全部共有 @pagedList.TotalItemCount 筆資料。
+            </td>
+        </tr>
+    </tfoot>
+</table>
+
+<div style="align-content:center">
+    @(Html.Pager(pagedList)
+        .Url(page => Url.Action("NMEMBER", new { page }))
+        .Build())
+</div>
+
+<form method="post" action="logout">
+
+    <p>
+        <input type="submit" value="登出" class="btn btn-primary" />
+    </p>
+
+</form>
+
+@section topCSS {
+    <style type="text/css">
+        .table thead th {
+            color: black;
+            background-color: gainsboro !important;
+            text-align: center;
+        }
+        td{
+            text-align:center;
+        }
+        .table > tbody > tr:hover {
+            background-color: antiquewhite !important;
+        }
+    </style>
+}

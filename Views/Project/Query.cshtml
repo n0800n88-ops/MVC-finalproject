@@ -1,0 +1,115 @@
+﻿@model IEnumerable<FinalProject.Models.Member>
+@{
+    ViewData["Title"] = "Query";
+}
+@if (TempData["message"] != null)
+{
+    <script>
+        alert('@Html.Raw(TempData["message"])');
+    </script>
+}
+
+
+<div class="alert alert-warning">
+    <h1>查詢結果</h1>
+</div>
+
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        <strong>無符合之資料</strong>
+    </div>
+    @* <div>
+        <a asp-action="InputQuery">回到查詢列表</a>
+    </div> *@
+    <form action="InputQuery">
+
+        <p>
+            <input type="submit" value="回到查詢列表" class="btn btn-success" />
+        </p>
+
+    </form>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.MemberId)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.MemberGender)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.MemberName)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.MemberBirthday)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.MemberPhone)
+                </th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.MemberId)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.MemberGender)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.MemberName)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.MemberBirthday)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.MemberPhone)
+                    </td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.MemberId">編輯</a>  |
+                        <a asp-action="Details" asp-route-id="@item.MemberId">詳細</a> |
+                        <a asp-action="Delete" asp-route-id="@item.MemberId">刪除</a>
+
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    @* <div>
+        <a asp-action="InputQuery">回到查詢列表</a>
+    </div> *@
+    <form action="InputQuery">
+
+        <p>
+            <input type="submit" value="回到查詢列表" class="btn btn-success" />
+        </p>
+
+    </form>
+}
+
+@section topCSS {
+    <style type="text/css">
+        .table thead th {
+            color: black;
+            background-color: gainsboro !important;
+            text-align: center;
+        }
+
+
+        td {
+            text-align: center;
+        }
+
+        .table > tbody > tr:hover {
+            background-color: paleturquoise !important;
+        }
+    </style>
+}
